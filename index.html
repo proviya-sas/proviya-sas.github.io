@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <title>PROVIYA SAS</title>
 
@@ -22,12 +22,27 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: #ffffff;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
+    /* El iframe ocupa exactamente la pantalla VISIBLE del teléfono
+       (sin quedar por debajo de la barra del navegador), así el pie de página siempre se ve */
     iframe {
-      width: 100%;
-      height: 100vh;
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      display: block;
+      width: 1px;          /* truco para iPhone: evita que el iframe se ensanche más que la pantalla */
+      min-width: 100%;
+      max-width: 100%;
+      height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       border: none;
+    }
+    /* 100dvh = alto real visible (descuenta la barra de direcciones del celular) */
+    @supports (height: 100dvh) {
+      iframe { height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
     }
   </style>
 </head>
