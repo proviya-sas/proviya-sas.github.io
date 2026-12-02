@@ -70,8 +70,19 @@
 
 <body>
   <iframe
-    src="https://script.google.com/macros/s/AKfycbx96AdM1ZF3tl16bxZjDx5iTEvaYCJOAuKlfoYcV9iQ9hWpSMizplVYhQw7P9JO3kH1/exec"
+    id="app"
+    data-src="https://script.google.com/macros/s/AKfycbx96AdM1ZF3tl16bxZjDx5iTEvaYCJOAuKlfoYcV9iQ9hWpSMizplVYhQw7P9JO3kH1/exec"
     allowfullscreen>
   </iframe>
+
+  <script>
+    /* Si el enlace trae datos (ej. ?caso=GAR-2026-002&c=CODIGO), se los pasa a Apps Script.
+       Sin datos, el sistema carga normal con su inicio de sesión. Este cambio se hace UNA sola vez. */
+    (function () {
+      var f = document.getElementById("app");
+      var q = window.location.search || "";
+      f.src = f.getAttribute("data-src") + (q.length > 1 ? q : "");
+    })();
+  </script>
 </body>
 </html>
