@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PROVIYA S.A.S · Documento</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/NUSCATEGUIP12/NEFTLA/main/LOGO%20PROVIYA.png" />
+  <style>
+    html,body{margin:0;height:100%;background:#525659;font-family:Arial,Helvetica,sans-serif}
+    .barra{position:fixed;left:0;right:0;top:0;height:56px;background:#2F3A6B;color:#fff;display:none;align-items:center;gap:12px;padding:0 16px;box-sizing:border-box;border-bottom:3px solid #8FC04D}
+    .barra img{height:30px;background:#fff;border-radius:8px;padding:3px 6px}
+    .nom{flex:1;min-width:0;font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .b{border:0;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit}
+    .b1{background:#8FC04D;color:#fff}.b2{background:rgba(255,255,255,.15);color:#fff}
+    #v{position:fixed;left:0;right:0;top:59px;bottom:0;width:100%;height:calc(100% - 59px);border:0;display:none}
+    .aviso{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f2f8fb;color:#2F3A6B;padding:20px;box-sizing:border-box}
+    .caja{max-width:420px;text-align:center;background:#fff;border-radius:18px;padding:30px 26px;box-shadow:0 12px 34px rgba(47,58,107,.12);border-top:5px solid #2F3A6B}
+    .caja img{height:56px;margin-bottom:14px}
+    .caja h1{font-size:19px;margin:0 0 8px}
+    .caja p{font-size:14px;color:#64748b;line-height:1.5;margin:0}
+    .rueda{width:34px;height:34px;border:4px solid #dbe7ee;border-top-color:#8FC04D;border-radius:50%;margin:16px auto 0;animation:g 0.9s linear infinite}
+    @keyframes g{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <!-- pvVisor · Visor TEMPORAL de PDF del sistema PROVIYA.
+       El PDF no está guardado aquí: el sistema se lo pasa a esta pestaña en el momento.
+       Si el enlace se copia y se abre en otro lado, no hay documento y se muestra el aviso. -->
+  <div class="barra" id="barra">
+    <img src="https://raw.githubusercontent.com/NUSCATEGUIP12/NEFTLA/main/LOGO%20PROVIYA.png" alt="PROVIYA" />
+    <div class="nom" id="nom"></div>
+    <button class="b b1" onclick="bajar()">Descargar PDF</button>
+    <button class="b b2" onclick="imprimir()">Imprimir</button>
+  </div>
+  <iframe id="v" title="Documento PDF"></iframe>
+  <div class="aviso" id="aviso">
+    <div class="caja">
+      <img src="https://raw.githubusercontent.com/NUSCATEGUIP12/NEFTLA/main/LOGO%20PROVIYA.png" alt="PROVIYA" />
+      <h1 id="avTit">Generando PDF…</h1>
+      <p id="avTxt">Un momento, por favor.</p>
+      <div class="rueda" id="rueda"></div>
+    </div>
+  </div>
+  <script>
+    var URLPDF='', NOMBRE='Documento PROVIYA.pdf';
+    function bajar(){ if(!URLPDF) return; var a=document.createElement('a'); a.href=URLPDF; a.download=NOMBRE; document.body.appendChild(a); a.click(); a.remove(); }
+    function imprimir(){ try{ var f=document.getElementById('v'); f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ window.print(); } }
+    (function(){
+      var codigo=(new URLSearchParams(location.search)).get('d')||'', listo=false;
+      function vencido(){
+        if(listo) return;
+        document.getElementById('avTit').textContent='Este enlace ya no está disponible';
+        document.getElementById('avTxt').textContent='Los PDF del sistema PROVIYA se abren con un enlace temporal que solo funciona en la pestaña donde se generó. Vuelva a generar el documento desde el sistema.';
+        document.getElementById('rueda').style.display='none';
+        document.title='PROVIYA S.A.S · Enlace temporal';
+      }
+      if(!codigo||!window.opener){ vencido(); return; }
+      window.addEventListener('message',function(ev){
+        // solo se aceptan documentos que vengan del sistema PROVIYA (Google Apps Script)
+        if(!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//,'').split('/')[0])) return;
+        var d=ev.data||{};
+        if(d.pvVisor!==codigo||d.tipo!=='pdf'||!d.pdf) return;
+        listo=true;
+        NOMBRE=String(d.nombre||'Documento PROVIYA.pdf');
+        URLPDF=URL.createObjectURL(new Blob([d.pdf],{type:'application/pdf'}));
+        var v=document.getElementById('v'); v.src=URLPDF+'#toolbar=0&view=FitH'; v.style.display='block';
+        document.getElementById('barra').style.display='flex';
+        document.getElementById('nom').textContent=NOMBRE;
+        document.getElementById('aviso').style.display='none';
+        document.title=NOMBRE;
+        try{ ev.source.postMessage({pvVisor:codigo,tipo:'mostrado'},ev.origin); }catch(_e){}
+      });
+      // avisa al sistema que la pestaña ya está lista para recibir el PDF
+      try{ window.opener.postMessage({pvVisor:codigo,tipo:'listo'},'*'); }catch(_e){}
+      setTimeout(vencido,20000);
+    })();
+  </script>
+</body>
+</html>
