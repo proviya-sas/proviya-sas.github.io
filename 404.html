@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PROVIYA S.A.S</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/NUSCATEGUIP12/NEFTLA/main/LOGO%20PROVIYA.png" />
+  <style>
+    html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#f2f8fb;color:#2F3A6B}
+    .a{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+    .c{max-width:420px;text-align:center;background:#fff;border-radius:18px;padding:30px 26px;box-shadow:0 12px 34px rgba(47,58,107,.12);border-top:5px solid #2F3A6B}
+    .c img{height:56px;margin-bottom:14px}.c h1{font-size:19px;margin:0 0 8px}.c p{font-size:14px;color:#64748b;line-height:1.5;margin:0 0 16px}
+    .c a{display:inline-block;background:#2F3A6B;color:#fff;text-decoration:none;font-weight:bold;font-size:14px;padding:10px 18px;border-radius:10px}
+  </style>
+</head>
+<body>
+  <!-- Página para direcciones que no existen. Los enlaces temporales de PDF (/pdf/…) muestran el aviso de enlace vencido. -->
+  <div class="a"><div class="c">
+    <img src="https://raw.githubusercontent.com/NUSCATEGUIP12/NEFTLA/main/LOGO%20PROVIYA.png" alt="PROVIYA" />
+    <h1 id="t">Página no encontrada</h1>
+    <p id="x">La dirección que abrió no existe.</p>
+    <a href="/">Ir al sistema PROVIYA</a>
+  </div></div>
+  <script>
+    if(location.pathname.indexOf('/pdf/')===0){
+      document.getElementById('t').textContent='Este enlace ya no está disponible';
+      document.getElementById('x').textContent='Los PDF del sistema PROVIYA se abren con un enlace temporal que solo funciona en el equipo y el navegador donde se generó. Vuelva a generar el documento desde el sistema.';
+      document.title='PROVIYA S.A.S · Enlace temporal';
+    }
+  </script>
+</body>
+</html>
